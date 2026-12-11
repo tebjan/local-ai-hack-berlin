@@ -1,0 +1,27 @@
+# Local AI Hack Berlin
+
+Run the official Lemonade and AMD GAIA interfaces against one local text model. Lemonade serves the model and GAIA connects to that same server.
+
+## Run on Windows
+
+Use PowerShell 7, GitHub CLI and 7-Zip. From this folder, run the commands below. The first run downloads the official packages, inference backend and model. The same cache works on later launches.
+
+```powershell
+./setup/Install-LocalAi.ps1
+./setup/Start-LocalAi.ps1
+```
+
+Open the one-time GAIA link printed in the terminal. The startup output shows the Lemonade browser and API addresses. On a new GAIA profile choose **Customize**, retain the downloaded chat model and skip optional models for a text-only demo. Leave PowerShell open while using GAIA. Use `-CacheRoot` on both commands to reuse another cache. Use `-LemonadeOnly` to start the model server without GAIA.
+
+On the prepared laptop, reuse the staged applications and GAIA profile with the command below. The public model is already in the standard Hugging Face hub cache. GAIA may select a GPU backend during setup or chat, so use the laptop's GPU lock for the full stack. For CPU-only inference, launch with `-LemonadeOnly`.
+
+```powershell
+$cache = Join-Path $env:USERPROFILE '.halbach/local-ai-hack-berlin'
+./setup/Start-LocalAi.ps1 -CacheRoot $cache
+```
+
+- [Features, verification and AMD hardware notes](docs/2026-12-11-lemonade-gaia-verification.md)
+- [AMD ROSS](docs/2026-12-11-amd-ross.md)
+- [Preparation plan](docs/2026-12-11-hackathon-preparation-plan.md)
+
+`setup/` contains the official package pins and their launchers. `docs/` contains the evidence and setup notes. The launchers keep packages, models, application state and logs in the configured machine cache.
