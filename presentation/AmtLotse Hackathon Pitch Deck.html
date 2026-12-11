@@ -70,6 +70,8 @@
     .cover h1 { font-size: 134px; line-height: 1; letter-spacing: -.065em; }
     .subtitle { color: var(--soft); margin-top: 26px; font-size: 44px; line-height: 1.12; letter-spacing: -.034em; }
     .slide:not(.cover) { padding: 76px 84px 68px; }
+    .example-label { position: absolute; top: 41px; left: 84px; color: var(--yellow); font: 700 18px/1.35 var(--mono); }
+    .court .example-label { color: var(--blue); }
     .slide h2 { font-size: 57px; line-height: 1.06; letter-spacing: -.055em; }
     .label { font: 700 17px/1.4 var(--mono); }
     .invoice-layout { display: grid; grid-template-columns: 448px 1fr; gap: 85px; align-items: center; margin-top: 46px; }
@@ -102,7 +104,7 @@
     .translation .label { color: var(--blue); }
     .translation p + p { color: var(--soft); margin-top: 22px; font-size: 30px; line-height: 1.26; letter-spacing: -.023em; }
     .contact { position: absolute; bottom: 82px; left: 84px; right: 84px; font-size: 23px; line-height: 1.3; }
-    .contact span { color: var(--green); font: 700 16px/1.3 var(--mono); margin-right: 21px; }
+    .contact > span:first-child { color: var(--green); font: 700 16px/1.3 var(--mono); margin-right: 21px; }
     .court-intro { margin-top: 20px; font-size: 26px; color: var(--muted); }
     .court-layout { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 85px; margin-top: 94px; }
     .service .label { color: var(--yellow); }
@@ -384,6 +386,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <template class="sources"><a href="https://github.com/tebjan/local-ai-hack-berlin/blob/418fe654db543b2b0e00a5f04aabc6ae20aa69cb/prd/AmtLotse_Assessment_Rev4_2026-12-11.md" target="_blank" rel="noopener">AmtLotse assessment, Rev 4</a></template>
 </section>
 <section class="slide invoice" data-duration="0:17–0:51" aria-labelledby="slide-2-title" hidden>
+  <p class="example-label">Example 1 / Registration invoice</p>
   <h2 id="slide-2-title">One invoice, two bank accounts</h2>
   <div class="invoice-layout">
     <figure class="document">
@@ -397,16 +400,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </figure>
     <dl class="findings">
       <div><dt>Payment details</dt><dd class="discrepancy">The accounts differ.</dd></div>
-      <div><dt>Issuer and account</dt><dd>Which account belongs to the court for this fee?</dd></div>
+      <div><dt>Issuer and account</dt><dd>The invoice names Charlottenburg Local Court. Which account does it use for this fee?</dd></div>
       <div><dt>Debt</dt><dd>Whether you owe the fee is still open.</dd></div>
       <div><dt>Urgency</dt><dd>The invoice asks for payment within seven days.</dd></div>
     </dl>
   </div>
-  <template class="speaker">Look at the last four digits. The account printed on this invoice and the one in its QR code are different. That’s a discrepancy we can show on the page. We still need to check which account the court uses for this fee and whether you owe it. Seven days is what the sender asks for.</template>
+  <template class="speaker">Look at the last four digits. The account printed on this invoice and the one in its QR code are different. That’s a discrepancy we can show on the page. The invoice names Charlottenburg Local Court. We still need to verify its account and whether you owe the fee. Seven days is what the sender asks for.</template>
   <template class="sources"><a href="https://www.berlin.de/gerichte/amtsgericht-charlottenburg/das-gericht/besucherinformationen/" target="_blank" rel="noopener">Court guidance on register invoices</a><a href="https://github.com/tebjan/local-ai-hack-berlin/blob/418fe654db543b2b0e00a5f04aabc6ae20aa69cb/prd/AmtLotse_Assessment_Rev4_2026-12-11.md" target="_blank" rel="noopener">AmtLotse assessment, Rev 4</a></template>
 </section>
 <section class="slide draft" data-duration="0:51–1:13" aria-labelledby="slide-3-title" hidden>
-  <h2 id="slide-3-title">Ask the court which account to use</h2>
+  <p class="example-label">Example 1 / Registration invoice</p>
+  <h2 id="slide-3-title">Check with Charlottenburg Local Court</h2>
   <div class="draft-layout">
     <div class="excerpt">
       <p class="label">German draft for review</p>
@@ -417,11 +421,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p>The IBAN on the invoice and the one in the QR code differ. Which IBAN applies to this fee?</p>
     </div>
   </div>
-  <p class="contact"><span>Contact source</span> Berlin’s official directory for Amtsgericht Charlottenburg</p>
-  <template class="speaker">Here’s the question I’d want to send. I can check the English wording before using the German draft. I use the court contact in Berlin’s official directory, independently of the invoice. I decide whether to send it.</template>
+  <p class="contact"><span>Contact source</span> Berlin’s official court directory lists it as <span lang="de">Amtsgericht Charlottenburg</span>.</p>
+  <template class="speaker">For that same invoice, here’s what I’d ask the court. I can check the English wording before using the German draft. I use the court contact in Berlin’s official directory, independently of the invoice. I decide whether to send it.</template>
   <template class="sources"><a href="https://www.berlin.de/gerichte/amtsgericht-charlottenburg/kontakt/" target="_blank" rel="noopener">Court contact directory</a><a href="https://github.com/tebjan/local-ai-hack-berlin/blob/418fe654db543b2b0e00a5f04aabc6ae20aa69cb/prd/AmtLotse_Assessment_Rev4_2026-12-11.md" target="_blank" rel="noopener">AmtLotse assessment, Rev 4</a></template>
 </section>
 <section class="slide court" data-duration="1:13–1:32" aria-labelledby="slide-4-title" hidden>
+  <p class="example-label">Example 2 / Court payment order</p>
   <h2 id="slide-4-title">When was the court order served?</h2>
   <p class="court-intro">A <i lang="de">Mahnbescheid</i> is a court order for payment.</p>
   <div class="court-layout">
@@ -434,7 +439,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p>AmtLotse can apply the rule for that document, show how it calculated the deadline and walk you through the official form.</p>
     </div>
   </div>
-  <template class="speaker">A court order raises a different question. When was it served? If that date is missing, AmtLotse asks you to check the envelope. With the date and applicable rule confirmed, it can explain the deadline and the official form.</template>
+  <template class="speaker">Take a separate example. A court order arrives. When was it served? If that date is missing, AmtLotse asks you to check the envelope. With the date and applicable rule confirmed, it can explain the deadline and the official form.</template>
   <template class="sources"><a href="https://www.mahngerichte.de/service/hilfe/" target="_blank" rel="noopener">German courts’ guide to payment orders</a><a href="https://github.com/tebjan/local-ai-hack-berlin/blob/418fe654db543b2b0e00a5f04aabc6ae20aa69cb/prd/AmtLotse_Assessment_Rev4_2026-12-11.md" target="_blank" rel="noopener">AmtLotse assessment, Rev 4</a></template>
 </section>
 <section class="slide privacy" data-duration="1:32–2:00" aria-labelledby="slide-5-title" hidden>
