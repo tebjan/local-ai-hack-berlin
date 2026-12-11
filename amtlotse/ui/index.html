@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>AmtLotse · Document review</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell masthead">
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        AmtLotse
+      </span>
+      <span class="mode" id="mode">Connecting to local service</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="page-heading">
+      <h1>Document review</h1>
+      <p>Understand an official letter or invoice and decide what to check next.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="main-column">
+        <p id="notice" class="notice" role="status" hidden></p>
+        <p id="error" class="notice error" role="alert" hidden></p>
+
+        <section class="panel" id="upload-panel" aria-labelledby="upload-heading">
+          <h2 id="upload-heading" tabindex="-1">Upload a document</h2>
+          <p>Use a synthetic document for this manual review.</p>
+          <form id="upload-form">
+            <div class="file-area">
+              <span class="file-icon" aria-hidden="true"></span>
+              <label for="document">Document file</label>
+              <input id="document" name="document" type="file" required accept="application/pdf,image/jpeg,image/png,.pdf,.jpeg,.jpg,.png" aria-describedby="file-types">
+              <small id="file-types">PDF, JPEG or PNG</small>
+            </div>
+            <div class="actions">
+              <button id="upload" type="submit" disabled>Upload to local workspace</button>
+              <button id="retry-session" class="secondary" type="button" hidden>Reconnect</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" id="review-panel" aria-labelledby="review-heading" hidden>
+          <h2 id="review-heading" tabindex="-1">Confirm document facts</h2>
+          <p>Check the original and its envelope. Leave fields blank when the information is missing.</p>
+          <form id="review-form">
+            <div class="field-grid">
+              <label>Document kind
+                <select name="kind" required>
+                  <option value="UNKNOWN">Unknown</option>
+                  <option value="TAX_DECISION">Tax decision</option>
+                  <option value="LEA_REQUEST">Immigration authority request (LEA)</option>
+                  <option value="BROADCASTING_REMINDER">Broadcasting contribution reminder</option>
+                  <option value="BROADCASTING_DECISION">Broadcasting contribution decision</option>
+                  <option value="PRIVATE_INVOICE">Private invoice</option>
+                  <option value="PRIVATE_REMINDER">Private payment reminder</option>
+                  <option value="OFFICIAL_LOOKING_INVOICE">Official-looking invoice</option>
+                  <option value="REGISTER_OFFER">Register listing offer</option>
+                  <option value="COLLECTION_NOTICE">Collection notice</option>
+                  <option value="MAHNBESCHEID">Court payment order (Mahnbescheid)</option>
+                  <option value="VOLLSTRECKUNGSBESCHEID">Enforcement order (Vollstreckungsbescheid)</option>
+                  <option value="OTHER">Other document</option>
+                </select>
+              </label>
+              <label>Delivery method
+                <select name="delivery_method" required>
+                  <option value="UNKNOWN">Unknown</option>
+                  <option value="ORDINARY_POST_DE">Domestic ordinary post</option>
+                  <option value="FORMAL_SERVICE_DE">Domestic formal service</option>
+                  <option value="ELECTRONIC">Electronic delivery</option>
+                  <option value="FOREIGN">Foreign delivery</option>
+                  <option value="OTHER">Other delivery method</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset>
+              <legend>Dates &amp; procedural facts</legend>
+              <div class="field-grid">
+                <label>Date printed on the document<input name="document_date" type="date"></label>
+                <label>Dispatch date<input name="dispatch_date" type="date"></label>
+                <label>Actual receipt date<input name="actual_receipt_date" type="date"></label>
+                <label>Formal service date<input name="formal_service_date" type="date"></label>
+                <label>Explicit response date<input name="explicit_response_date" type="date"></label>
+                <label>Court name<input name="court_name" type="text" maxlength="200"></label>
+                <label>Was receipt late, disputed, or did it fail?
+                  <select name="later_receipt_disputed">
+                    <option value="">Unknown</option>
+                    <option value="false">No, receipt was confirmed without dispute</option>
+                    <option value="true">Yes</option>
+                  </select>
+                </label>
+                <label id="calendar-label" hidden>Holiday calendar for this procedure
+                  <select name="calendar_jurisdiction">
+                    <option value="">Unconfirmed</option>
+                    <option value="DE-BE">Berlin, confirmed</option>
+                  </select>
+                </label>
+              </div>
+              <div class="checkboxes">
+                <label><input name="rights_instruction_confirmed" type="checkbox"> I confirmed the applicable instructions for responding or appealing.</label>
+                <label><input name="competent_court_confirmed" type="checkbox"> I confirmed which court should receive the response.</label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Payment details</legend>
+              <div class="field-grid">
+                <label>Printed IBAN<input name="printed_iban" type="text" maxlength="128" spellcheck="false"></label>
+                <label>Printed amount in minor units<input name="printed_amount_minor" type="number" min="-100000000000000" max="100000000000000" step="1" aria-describedby="minor-units"><small id="minor-units">For euros, enter cents as a whole number.</small></label>
+                <label>Currency code<input name="currency" type="text" maxlength="3" placeholder="EUR" spellcheck="false"></label>
+                <label class="wide">QR payload, if already available<textarea name="qr_payload" rows="3" maxlength="4096" spellcheck="false"></textarea></label>
+              </div>
+              <div class="checkboxes">
+                <label><input name="debt_disputed" type="checkbox"> I dispute this debt.</label>
+                <label><input name="evidence_conflict" type="checkbox"> The evidence contains conflicting or uncertain details.</label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>German draft</legend>
+              <label>Response to prepare
+                <select name="draft_family" id="draft-family">
+                  <option value="">No draft selected</option>
+                </select>
+              </label>
+              <div class="field-grid draft-fields" id="draft-fields" hidden></div>
+              <label id="confirm-draft-label" class="checkbox" hidden>
+                <input id="confirm-draft" type="checkbox">
+                I confirmed the facts and scope for this draft.
+              </label>
+            </fieldset>
+
+            <div class="actions">
+              <button type="submit">Confirm facts and review</button>
+              <span id="pending" class="pending" hidden>Unsaved changes</span>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel results" id="results-panel" aria-labelledby="results-heading" hidden>
+          <h2 id="results-heading" tabindex="-1">Review summary</h2>
+          <dl id="findings" class="findings"></dl>
+
+          <h3>Dates and provenance</h3>
+          <p id="legal-status" class="state"></p>
+          <dl id="dates" class="dates"></dl>
+          <div id="legal-detail"></div>
+
+          <h3>Invoice checks</h3>
+          <dl id="invoice-axes" class="axes"></dl>
+          <details id="payment-details" hidden>
+            <summary>Individual payment signals</summary>
+            <dl class="facts" id="payment-signals"></dl>
+          </details>
+
+          <h3>German draft</h3>
+          <p id="draft-status"></p>
+          <pre id="draft-body" lang="de" hidden></pre>
+          <ul id="draft-warnings" hidden></ul>
+        </section>
+
+        <section class="panel" id="preview-panel" aria-labelledby="preview-heading" hidden>
+          <h2 id="preview-heading">External review preview</h2>
+          <p>Inspect the enum-only packet in the local workspace. Sending is disabled in this build.</p>
+          <form id="preview-form" class="preview-form">
+            <label>Purpose
+              <select id="purpose" name="purpose">
+                <option value="INVOICE_SECOND_LOOK">Invoice second look</option>
+                <option value="TRIAGE_COMPLETENESS">Triage completeness</option>
+              </select>
+            </label>
+            <div class="actions">
+              <button type="submit" class="secondary">Build local preview</button>
+              <button type="button" disabled>Send packet</button>
+            </div>
+          </form>
+          <div id="preview" hidden>
+            <dl class="facts" id="preview-meta"></dl>
+            <p id="packet-status"></p>
+            <pre id="packet" hidden></pre>
+            <details id="instructions-detail" hidden>
+              <summary>Inspect system instructions</summary>
+              <pre id="instructions"></pre>
+            </details>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-column" aria-label="Document and capabilities">
+        <section class="panel source" id="source-panel" aria-labelledby="source-heading" hidden>
+          <h2 id="source-heading">Local document</h2>
+          <ul id="documents" class="documents"></ul>
+          <img id="local-image" alt="Original uploaded image" hidden>
+          <p id="source-note" hidden>Keep the original document open beside this review.</p>
+          <details id="evidence-detail">
+            <summary>Recorded evidence</summary>
+            <ul id="evidence"></ul>
+          </details>
+          <button type="button" id="delete-case" class="secondary destructive">Delete case</button>
+        </section>
+
+        <section class="panel capabilities" aria-labelledby="capabilities-heading">
+          <h2 id="capabilities-heading">Capabilities</h2>
+          <dl class="facts" id="capabilities">
+            <div><dt>Service</dt><dd>Connecting</dd></div>
+          </dl>
+          <p>Enter facts manually from the original. OCR and translation are unavailable.</p>
+          <details id="runtime-detail" hidden>
+            <summary>Runtime and languages</summary>
+            <ul id="runtime-items"></ul>
+            <dl class="facts" id="languages"></dl>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

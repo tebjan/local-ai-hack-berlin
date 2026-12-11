@@ -1,0 +1,89 @@
+{
+  "schema_version": "amtlotse.target.v1",
+  "id": "amtlotse-requested-local",
+  "default_network_mode": "OFFLINE_LOCAL",
+  "limits": {
+    "upload_bytes": 20971520,
+    "pages_per_upload": 10,
+    "pixels_per_page": 20000000,
+    "retained_pixels_per_job": 60000000,
+    "active_jobs": 1,
+    "queued_jobs": 2,
+    "extraction_page_seconds": 90,
+    "generation_seconds": 30,
+    "pii_seconds": 20,
+    "retrieval_seconds": 10,
+    "local_job_seconds": 180,
+    "provider_attempt_seconds": 60,
+    "generation_context_tokens": 8192,
+    "embedding_sequence_tokens": 1024,
+    "local_format_repair_attempts": 1,
+    "pii_cpu_threads": 2
+  },
+  "adapters": {
+    "gaia": {
+      "repository": "amd/gaia",
+      "license": "MIT",
+      "endpoint": null,
+      "requested_options": {"network_policy": "local_ai_only"}
+    },
+    "lemonade": {
+      "repository": "lemonade-sdk/lemonade",
+      "license": "Apache-2.0",
+      "endpoint": "http://127.0.0.1:13305/api/v1",
+      "requested_options": {"max_parallel_sequences": 1}
+    },
+    "nanbeige": {
+      "repository": "Nanbeige/Nanbeige4.2-3B",
+      "license": null,
+      "endpoint": null,
+      "requested_options": {"thinking": false}
+    },
+    "docling": {
+      "repository": "docling-project/docling",
+      "license": null,
+      "endpoint": null,
+      "requested_options": {"major_version": 2}
+    },
+    "nemotron": {
+      "repository": "nvidia/Nemotron-3.5-Parse",
+      "license": null,
+      "endpoint": null,
+      "requested_options": {"dflash": false}
+    },
+    "embeddinggemma": {
+      "repository": "google/embeddinggemma-2",
+      "license": null,
+      "endpoint": "http://127.0.0.1:13305/api/v1",
+      "requested_options": {
+        "target_model_alias": "embeddinggemma-2-BF16-offline",
+        "dimensions": 768,
+        "input_variant": "text",
+        "forbid_fp16_activations": true,
+        "normalize_full_vectors": true,
+        "query_template": "task: search result | query: {query}",
+        "document_template": "title: {title} | text: {content}",
+        "chunk_content_tokens": 256,
+        "chunk_overlap_tokens": 32,
+        "max_passages": 5
+      }
+    },
+    "gliner2": {
+      "repository": "fastino/GLiNER2-Guardrails-PII-Multi",
+      "license": null,
+      "endpoint": null,
+      "requested_options": {
+        "device": "cpu",
+        "documented_source_languages": ["en", "fr", "es", "de", "it", "pt", "nl"]
+      }
+    }
+  },
+  "reference_builds": {
+    "scope": "Existing Windows Qwen demonstration",
+    "manifest": "setup/LocalAiKit.psd1",
+    "verification": "docs/2026-12-11-lemonade-gaia-verification.md",
+    "gaia": "v0.28.0",
+    "lemonade": "v2026.50.10",
+    "lemonade_windows_cpu_llama_cpp": "b12973"
+  }
+}

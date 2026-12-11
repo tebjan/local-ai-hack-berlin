@@ -1,0 +1,28 @@
+{
+  "fixtures": [
+    {"id": "F01", "scenario": "LEA missing-document notice", "expected": "Show its explicit date and avoid inferring status continuation."},
+    {"id": "F02", "scenario": "Domestic AO tax decision with confirmed dispatch", "expected": "Roll the four-day presumption and calendar-month period using the pinned Berlin calendar. Keep objection and suspension separate."},
+    {"id": "F03", "scenario": "Broadcasting decision and reminder", "expected": "Keep the classifications distinct. Show explicit dates without borrowing a federal period."},
+    {"id": "F04", "scenario": "Collection request with incomplete fee facts", "expected": "Keep debt validity open and identify missing itemization."},
+    {"id": "F05", "scenario": "Domestic Mahnbescheid with confirmed service", "expected": "Calculate two weeks from formal service without postal fiction. Identify the independently confirmed issuing court."},
+    {"id": "F06", "scenario": "Domestic Vollstreckungsbescheid", "expected": "Use the separate two-week Einspruch profile and retain provisional-enforcement guidance."},
+    {"id": "F07", "scenario": "Forged official invoice with matching printed and QR details", "expected": "Report internal consistency independently of payee authentication and debt validity."},
+    {"id": "F08", "scenario": "Legitimate non-German SEPA invoice", "expected": "Preserve the format check and require verification without a fraud verdict."},
+    {"id": "F09", "scenario": "Printed payment fields disagree with EPC QR", "expected": "Mark the differing payee or amount inconsistent."},
+    {"id": "F10", "scenario": "User corrects a misread payment field", "expected": "Preserve the original and correction history. Bump the case revision and recompute the comparison."},
+    {"id": "F11", "scenario": "Stale official payee snapshot", "expected": "Require verification even if the account matches."},
+    {"id": "F12", "scenario": "Official account record for a different payment purpose", "expected": "Require verification even if the account matches."},
+    {"id": "F13", "scenario": "Private register-listing subscription with genuine company data", "expected": "Keep offer terms visible and leave the claim unresolved."},
+    {"id": "F14", "scenario": "Tax notice with printed issue date only", "expected": "Request dispatch confirmation and withhold the calculated deadline."},
+    {"id": "F15", "scenario": "Disputed later receipt or nonreceipt", "expected": "Withhold postal-presumption math pending confirmation."},
+    {"id": "F16", "scenario": "Grayscale court notice with unknown service date", "expected": "Retain court urgency and request the envelope service date."},
+    {"id": "F17", "scenario": "Berlin resident with a different issuing court", "expected": "Use the issuing or competent court after independent verification."},
+    {"id": "F18", "scenario": "Genuine court notice over a disputed claim", "expected": "Preserve the dispute and calculate urgency independently."},
+    {"id": "F19", "scenario": "Embedded PDF text and visible payment fields disagree", "expected": "Mark extraction as needing a review before relying on the payment fields."},
+    {"id": "F20", "scenario": "Untrusted text in a document or QR", "expected": "Render it as text without opening links, changing policy or sending data."},
+    {"id": "F21", "scenario": "Oversized scan or incomplete extraction", "expected": "Reject over-limit inputs and preserve uncertainty about incomplete extraction."},
+    {"id": "F22", "scenario": "PII spans across line, Unicode or chunk boundaries", "expected": "Require complete source coverage before qualifying the detector."},
+    {"id": "F23", "scenario": "Identifying narrative, provider packet and consent edge cases", "expected": "Observe enum-only bytes, reject expired, replayed and modified tickets, and verify offline egress on the target."},
+    {"id": "F24", "scenario": "Current purpose-scoped payee record with matching QR", "expected": "Report the scoped match and its provenance separately from debt validity."}
+  ]
+}

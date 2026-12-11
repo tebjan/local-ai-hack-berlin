@@ -2,6 +2,18 @@
 
 Run the official Lemonade and AMD GAIA interfaces against one local text model. Lemonade serves the model and GAIA connects to that same server.
 
+## AmtLotse scaffold
+
+On the prepared Linux host, run the manual document review workflow with the system Python.
+
+```bash
+python3 -m amtlotse serve --profile config/target.json
+```
+
+Open the loopback address printed in the terminal. Upload a PDF, PNG, or JPEG, confirm facts against the original, and review the resulting dates, invoice checks, German draft, and optional external packet preview. The target model profile reports `REQUESTED_STACK_BLOCKED` until the runtime adapters are qualified.
+
+[AmtLotse workflow, target inventory, and verification](docs/amtlotse-scaffold.md)
+
 ## Run on Windows
 
 Use PowerShell 7, GitHub CLI and 7-Zip. From this folder, run the commands below. The first run downloads the official packages, inference backend and model. The same cache works on later launches.

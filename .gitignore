@@ -3,6 +3,9 @@
 /runtime/
 /logs/
 /.venv/
+/artifacts/
+__pycache__/
+*.py[cod]
 /.env*
 *.log
 *.pid
