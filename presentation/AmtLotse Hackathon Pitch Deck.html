@@ -105,13 +105,22 @@
     .translation p + p { color: var(--soft); margin-top: 22px; font-size: 30px; line-height: 1.26; letter-spacing: -.023em; }
     .contact { position: absolute; bottom: 82px; left: 84px; right: 84px; font-size: 23px; line-height: 1.3; }
     .contact > span:first-child { color: var(--green); font: 700 16px/1.3 var(--mono); margin-right: 21px; }
-    .court-intro { margin-top: 20px; font-size: 26px; color: var(--muted); }
-    .court-layout { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 85px; margin-top: 94px; }
-    .service .label { color: var(--yellow); }
-    .missing { margin-top: 19px; font-size: 62px; font-weight: 500; line-height: 1.04; letter-spacing: -.052em; }
-    .after { padding: 9px 0 10px 33px; border-left: 2px solid #526456; }
-    .after .label { color: var(--green); }
-    .after p + p { margin-top: 18px; font-size: 29px; line-height: 1.32; color: var(--soft); letter-spacing: -.024em; }
+    .court-intro { margin-top: 16px; font-size: 25px; line-height: 1.3; color: var(--muted); }
+    .court-layout { grid-template-columns: 474px minmax(0, 1fr); align-items: start; gap: 68px; margin-top: 57px; }
+    .envelope { margin: 0; }
+    .envelope-face { position: relative; height: 226px; padding: 26px 28px; overflow: hidden; color: #393426; background: #e7c772; border: 1px solid #d5b663; border-radius: 4px; }
+    .envelope-face::after { content: ""; position: absolute; inset: auto -1px -1px; height: 15px; border-top: 1px solid #c5a650; background: #e0be66; transform: skewY(-1deg); transform-origin: bottom right; }
+    .envelope-kind { font: 700 16px/1.3 var(--mono); }
+    .service-mark { margin: 25px 0 0 auto; padding: 10px 14px 9px; width: fit-content; border: 1px solid #776a45; }
+    .service-mark span { display: block; font-size: 16px; }
+    .service-mark time { display: block; margin-top: 3px; font: 700 33px/1.15 var(--mono); }
+    .envelope-court { margin-top: 17px; font-size: 17px; }
+    .envelope figcaption { margin-top: 17px; color: var(--muted); font-size: 21px; line-height: 1.3; }
+    .court-guidance .label { color: var(--green); }
+    .court-guidance h3 { margin-top: 11px; font-size: 48px; line-height: 1.09; letter-spacing: -.05em; }
+    .court-calculation { margin-top: 6px; color: var(--muted); font-size: 20px; line-height: 1.3; }
+    .court-action { margin-top: 26px; font-size: 26px; line-height: 1.3; letter-spacing: -.019em; }
+    .court-receipt { margin-top: 17px; font-size: 25px; line-height: 1.3; color: var(--soft); }
     .privacy-layout { grid-template-columns: 1fr 1fr; gap: 91px; margin-top: 79px; }
     .local .label { color: var(--green); }
     .external .label { color: var(--blue); }
@@ -427,20 +436,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section>
 <section class="slide court" data-duration="1:13–1:32" aria-labelledby="slide-4-title" hidden>
   <p class="example-label">Example 2 / Court payment order</p>
-  <h2 id="slide-4-title">When was the court order served?</h2>
-  <p class="court-intro">A <i lang="de">Mahnbescheid</i> is a court order for payment.</p>
+  <h2 id="slide-4-title">I’ve already paid €80. What do I do?</h2>
+  <p class="court-intro">The <i lang="de">Mahnbescheid</i> from Amtsgericht Wedding asks for €200.</p>
   <div class="court-layout">
-    <div class="service">
-      <p class="label">Date of service</p>
-      <p class="missing">Please check<br>the envelope.</p>
-    </div>
-    <div class="after">
-      <p class="label">Once you confirm the date</p>
-      <p>AmtLotse can apply the rule for that document, show how it calculated the deadline and walk you through the official form.</p>
+    <figure class="envelope">
+      <div class="envelope-face" lang="de">
+        <p class="envelope-kind">Förmliche Zustellung</p>
+        <p class="service-mark"><span>Zugestellt am</span><time datetime="2026-12-08">08.12.2026</time></p>
+        <p class="envelope-court">Amtsgericht Wedding</p>
+      </div>
+      <figcaption>Confirm the date marked on the envelope.</figcaption>
+    </figure>
+    <div class="court-guidance">
+      <p class="label">AmtLotse’s guidance</p>
+      <h3>Respond by <time datetime="2026-12-22">22 December</time></h3>
+      <p class="court-calculation">Two weeks after service on 8 December.</p>
+      <p class="court-action">If you dispute only the €80, mark a partial objection for €80 on the enclosed <i lang="de">Widerspruch</i> form.</p>
+      <p class="court-receipt">Sign it and make sure Amtsgericht Wedding receives it by 22 December.</p>
     </div>
   </div>
-  <template class="speaker">Take a separate example. A court order arrives. When was it served? If that date is missing, AmtLotse asks you to check the envelope. With the date and applicable rule confirmed, it can explain the deadline and the official form.</template>
-  <template class="sources"><a href="https://www.mahngerichte.de/service/hilfe/" target="_blank" rel="noopener">German courts’ guide to payment orders</a><a href="https://github.com/tebjan/local-ai-hack-berlin/blob/418fe654db543b2b0e00a5f04aabc6ae20aa69cb/prd/AmtLotse_Assessment_Rev4_2026-12-11.md" target="_blank" rel="noopener">AmtLotse assessment, Rev 4</a></template>
+  <template class="speaker">Now a court order asks for two hundred euros. You’ve already paid eighty. Confirm December eighth on the envelope. If you dispute just those eighty euros, mark that amount on the objection form. The issuing court should receive your signed form by December twenty-second.</template>
+  <template class="sources"><p class="technical-note">This fictional example assumes confirmed domestic service, a Berlin filing court and the standard civil procedure shown in the order. If the two-week period has passed, check the case status promptly. Section 694 explains how the next procedural stage affects an objection.</p><a href="https://www.gesetze-im-internet.de/zpo/__692.html" target="_blank" rel="noopener">German Code of Civil Procedure, section 692</a><a href="https://www.gesetze-im-internet.de/zpo/__694.html" target="_blank" rel="noopener">German Code of Civil Procedure, section 694</a><a href="https://www.mahngerichte.de/service/hilfe/" target="_blank" rel="noopener">German courts’ guide to payment orders</a><a href="https://github.com/tebjan/local-ai-hack-berlin/blob/418fe654db543b2b0e00a5f04aabc6ae20aa69cb/prd/AmtLotse_Assessment_Rev4_2026-12-11.md" target="_blank" rel="noopener">AmtLotse assessment, Rev 4</a></template>
 </section>
 <section class="slide privacy" data-duration="1:32–2:00" aria-labelledby="slide-5-title" hidden>
   <h2 id="slide-5-title">The original letter stays on the laptop</h2>
