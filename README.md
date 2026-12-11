@@ -14,6 +14,17 @@ Open the loopback address printed in the terminal. Upload a PDF, PNG, or JPEG, c
 
 [AmtLotse workflow, target inventory, and verification](docs/amtlotse-scaffold.md)
 
+### Sync the working tree to AMD Linux
+
+From this checkout, preview the changes and then sync with the existing `amd` SSH alias.
+
+```bash
+./setup/scpfast-amd.sh --dry-run
+./setup/scpfast-amd.sh
+```
+
+The destination is `~/local-ai-hack-berlin` on AMD Linux. The command copies current tracked files and nonignored untracked files, skips Git metadata, and leaves remote-only files in place. It needs Git on the source, rsync on both machines, and SSH access without prompts. To override the defaults, pass the SSH host and then a remote directory such as `'~/AmtLotse test'`. You can point a shell alias at the script's absolute path.
+
 ## Run on Windows
 
 Use PowerShell 7, GitHub CLI and 7-Zip. From this folder, run the commands below. The first run downloads the official packages, inference backend and model. The same cache works on later launches.
